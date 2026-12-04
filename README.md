@@ -1,5 +1,7 @@
 # GenAI Chat Studio
 
+[Open GenAI Chat Studio](https://genai-chat-studio.vercel.app)
+
 GenAI Chat Studio is a public, no-login web app for the Codomax Digital Solutions Generative AI Internship, Module 03. It demonstrates the Gemini API from Python through multi-turn chat, per-chat system instructions, generation controls, native JSON responses and token telemetry.
 
 | Module objective | Studio feature |
