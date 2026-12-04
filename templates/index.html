@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="description" content="A Gemini chat workspace for testing prompts, structured replies and token usage.">
   <meta name="theme-color" content="#101519">
   <title>GenAI Chat Studio</title>
@@ -31,7 +31,7 @@
           <button id="delete-chat" type="button">Delete</button>
         </div>
       </header>
-      <div class="thread-wrap">
+      <div class="thread-wrap" id="message-history" role="region" aria-label="Message history" tabindex="0">
         <section id="thread" class="thread" aria-label="Messages" aria-live="polite"></section>
         <div class="welcome" id="welcome">
           <span class="welcome-mark" aria-hidden="true">✦</span>

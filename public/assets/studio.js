@@ -10,6 +10,7 @@ const dollars = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 8,
 });
 const storageKey = "genai-chat-studio-v1";
+const messageHistory = byId("message-history");
 const defaults = { instructions: "", mode: "text", thinking: "minimal", "output-limit": "1024" };
 const metrics = ["input", "output", "total", "thinking", "cached", "estimated_usd"];
 let model = "";
@@ -223,10 +224,12 @@ function render() {
 }
 
 function selectChat(id) {
+  const changed = id !== state.active;
   state.active = id;
   notice("send-status", "");
   save();
   render();
+  if (changed) messageHistory.scrollTop = 0;
 }
 
 byId("new-chat").addEventListener("click", () => {
@@ -351,6 +354,7 @@ byId("composer").addEventListener("submit", async (event) => {
   pending = { chatId: chat.id, prompt };
   notice("send-status", "");
   renderThread(chat);
+  messageHistory.scrollTop = messageHistory.scrollHeight;
   updateControls();
 
   let message = "";
@@ -389,10 +393,12 @@ byId("composer").addEventListener("submit", async (event) => {
     pending = null;
     save();
     if (state.active === chat.id) {
+      const scrollTop = messageHistory.scrollTop;
+      const nearBottom = messageHistory.scrollHeight - messageHistory.clientHeight - scrollTop <= 24;
       fields.prompt.value = chat.draft;
       renderThread(chat);
       notice("send-status", message);
-      if (!message) byId("thread").lastElementChild?.scrollIntoView({ block: "nearest" });
+      messageHistory.scrollTop = nearBottom ? messageHistory.scrollHeight : scrollTop;
     }
     renderUsage();
     updateControls();
