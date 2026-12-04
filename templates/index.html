@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Gemini chat workspace for testing prompts, structured replies and token usage.">
+  <meta name="theme-color" content="#101519">
+  <title>GenAI Chat Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script src="/assets/studio.js" defer></script>
+</head>
+<body>
+  <div class="studio">
+    <aside class="sidebar" aria-label="Conversations">
+      <a class="brand" href="/" aria-label="GenAI Chat Studio home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>GenAI<span class="brand-detail"> Chat Studio</span></span>
+      </a>
+      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
+      <h2>Conversations</h2>
+      <nav id="conversations" aria-label="Saved chats"></nav>
+      <p class="local-label"><span aria-hidden="true"></span> Stored in this browser</p>
+    </aside>
+
+    <main class="workspace">
+      <header class="chat-bar">
+        <div class="chat-title"><span class="chat-icon" aria-hidden="true">◇</span><h1 id="chat-title">New chat</h1></div>
+        <div class="chat-actions">
+          <button id="rename-chat" type="button">Rename</button>
+          <button id="clear-chat" type="button">Clear</button>
+          <button id="delete-chat" type="button">Delete</button>
+        </div>
+      </header>
+      <div class="thread-wrap">
+        <section id="thread" class="thread" aria-label="Messages" aria-live="polite"></section>
+        <div class="welcome" id="welcome">
+          <span class="welcome-mark" aria-hidden="true">✦</span>
+          <h2>Start a conversation</h2>
+          <p>Test a prompt, give Gemini instructions, or switch to structured JSON.</p>
+          <div class="suggestions" aria-label="Suggested prompts">
+            <button type="button" data-prompt="Explain how a Python dictionary works with a short example.">Explain Python dictionaries <span aria-hidden="true">↗</span></button>
+            <button type="button" data-prompt="Give me three ideas for a beginner Python project.">Brainstorm project ideas <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="compose-area">
+        <p id="storage-warning" class="notice" role="status" hidden></p>
+        <p id="service-status" class="notice" role="status">Checking generation availability…</p>
+        <p id="send-status" class="notice" role="status" hidden></p>
+        <form id="composer">
+          <label class="sr-only" for="prompt">Message</label>
+          <textarea id="prompt" rows="2" maxlength="4000" placeholder="Message Gemini…"></textarea>
+          <div class="composer-footer">
+            <span id="context-status">Enter to send · Shift+Enter for newline</span>
+            <button id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+        <p class="privacy">Chats stay in this browser. Sent messages and recent context go to Google. Avoid confidential information. Clearing a chat removes its local copy.</p>
+      </div>
+    </main>
+
+    <aside class="inspector" aria-label="Settings and usage">
+      <section>
+        <h2>Chat settings</h2>
+        <div class="model-line"><span aria-hidden="true">✦</span><div><span>Configured model</span><strong id="model">Loading…</strong></div></div>
+        <label for="mode">Response format</label>
+        <select id="mode"><option value="text">Standard text</option><option value="json">Structured JSON</option></select>
+        <div class="settings-grid">
+          <div><label for="thinking">Thinking effort</label><select id="thinking"><option value="minimal">Minimal</option><option value="medium">Medium</option></select></div>
+          <div><label for="output-limit">Output tokens</label><select id="output-limit"><option value="512">512</option><option value="1024">1,024</option><option value="2048">2,048</option></select></div>
+        </div>
+        <p class="hint">Medium gives Gemini more room to reason. Thinking can use part of the output budget.</p>
+        <label for="instructions">System instructions</label>
+        <textarea id="instructions" rows="4" maxlength="2000" placeholder="e.g. Answer in two short bullet points."></textarea>
+        <p class="hint">Applies to the next reply in this chat.</p>
+      </section>
+      <section class="usage-panel">
+        <h2>Token usage</h2>
+        <label class="sr-only" for="usage-scope">Usage scope</label>
+        <select id="usage-scope"><option value="chat">This conversation</option><option value="all">All saved chats in this browser</option></select>
+        <dl id="totals">
+          <div><dt>Input</dt><dd id="usage-input">—</dd></div>
+          <div><dt>Output</dt><dd id="usage-output">—</dd></div>
+          <div><dt>Total</dt><dd id="usage-total">—</dd></div>
+          <div><dt>Thinking</dt><dd id="usage-thinking">—</dd></div>
+          <div><dt>Cached</dt><dd id="usage-cached">—</dd></div>
+          <div><dt>Paid-tier equivalent</dt><dd id="usage-estimated_usd">—</dd></div>
+        </dl>
+        <p id="ledger-status" class="hint">Usage appears after a generation.</p>
+        <p class="hint">Estimates use Google's standard paid-tier rates. Eligible free-tier requests can cost $0. Check Google AI Studio for actual quota and usage.</p>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="action-dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message"></p>
+      <label for="chat-name" id="name-label">Conversation name</label>
+      <input id="chat-name" maxlength="80">
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate autofocus>Cancel</button>
+        <button id="confirm-action" value="apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
